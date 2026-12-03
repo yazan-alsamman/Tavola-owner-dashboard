@@ -40,6 +40,7 @@ function usePlatformNavGroups(): { label: string; items: PlatformNavItem[] }[] {
         { path: '/platform/provision', icon: 'person_add', label: p.provision },
         { path: '/platform/pricing', icon: 'sell', label: p.pricing },
         { path: '/platform/subscriptions', icon: 'credit_card', label: p.subscriptions },
+        { path: '/platform/home-collections', icon: 'view_carousel', label: p.homeCollections },
       ],
     },
     {

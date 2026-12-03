@@ -953,3 +953,38 @@ export async function sendPlatformNotification(body: {
     },
   })
 }
+
+/** ADR-066 curated Home collections in the customer app. */
+export type DiscoveryCollectionKey = 'MustTry' | 'Featured'
+
+export interface CuratedCollectionEntryDto {
+  restaurantId: string
+  restaurantName: string
+  /** False while the restaurant is suspended or deleted: kept, but hidden from customers. */
+  visible: boolean
+  position: number
+}
+
+export interface CuratedCollectionsDto {
+  mustTry: CuratedCollectionEntryDto[]
+  featured: CuratedCollectionEntryDto[]
+}
+
+export async function getDiscoveryCollections(
+  signal?: AbortSignal,
+): Promise<CuratedCollectionsDto> {
+  return apiRequest<CuratedCollectionsDto>('/platform-admin/discovery/collections', {
+    signal,
+  })
+}
+
+/** Replaces one list with `restaurantIds` in display order (max 20; [] clears it). */
+export async function replaceDiscoveryCollection(
+  collection: DiscoveryCollectionKey,
+  restaurantIds: string[],
+): Promise<CuratedCollectionsDto> {
+  return apiRequest<CuratedCollectionsDto>(
+    `/platform-admin/discovery/collections/${collection}`,
+    { method: 'PUT', body: { restaurantIds } },
+  )
+}
