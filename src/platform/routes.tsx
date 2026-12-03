@@ -14,6 +14,7 @@ import { PlatformPricingPage } from '@/platform/pages/PlatformPricing'
 import { PlatformNotificationsPage } from '@/platform/pages/PlatformNotifications'
 import { PlatformProvisionPage } from '@/platform/pages/PlatformProvision'
 import { PlatformSubscriptionsPage } from '@/platform/pages/PlatformSubscriptions'
+import { PlatformHomeCollectionsPage } from '@/platform/pages/PlatformHomeCollections'
 
 /**
  * Platform Owner console routes. Isolated from restaurant `/app` so the two
@@ -39,6 +40,7 @@ export const platformRouteTree = (
         <Route path="subscriptions" element={<PlatformSubscriptionsPage />} />
         <Route path="notifications" element={<PlatformNotificationsPage />} />
         <Route path="provision" element={<PlatformProvisionPage />} />
+        <Route path="home-collections" element={<PlatformHomeCollectionsPage />} />
       </Route>
     </Route>
   </>
